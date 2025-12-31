@@ -28,6 +28,12 @@ export const metadata: Metadata = {
     "E-Commerce",
     "Copenhagen",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
