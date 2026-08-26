@@ -15,6 +15,14 @@ export const hero = defineType({
       description: "Your profile photo (recommended: square, at least 800x800px)",
     }),
     defineField({
+      name: "deskObjects",
+      title: "Desk Objects",
+      type: "array",
+      of: [{ type: "image" }],
+      description:
+        "Cut-out objects scattered behind the hero. Shoot or generate them square, isolated on a pure white background — the page multiplies them onto the paper, so white drops out. Placement and rotation are set in code; order here controls which slot each image takes.",
+    }),
+    defineField({
       name: "name",
       title: "Full Name",
       type: "string",

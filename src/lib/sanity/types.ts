@@ -6,6 +6,8 @@ type SanityImageSource = any;
 export interface HeroData {
   _id: string;
   profileImage?: SanityImageSource;
+  /** Cut-out objects scattered behind the hero, in placement order. */
+  deskObjects?: SanityImageSource[];
   name: string;
   title: string;
   description?: string;
