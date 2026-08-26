@@ -91,6 +91,7 @@ export const heroQuery = groq`
   *[_type == "hero"][0] {
     _id,
     profileImage,
+    deskObjects,
     name,
     title,
     description,
@@ -150,8 +151,13 @@ export const contactQuery = groq`
 `;
 
 // Site Settings (singleton)
+// Two siteSettings documents exist in the dataset: the singleton `siteSettings`
+// (which holds the long bio) and a stray document (which holds navigation,
+// keywords and footerText). Returning both — singleton first — lets
+// getSiteSettings() merge them deterministically instead of `[0]` picking one
+// at random. Safe to simplify back to `[0]` once the duplicate is deleted.
 export const siteSettingsQuery = groq`
-  *[_type == "siteSettings"][0] {
+  *[_type == "siteSettings"] | order(_id == "siteSettings" desc) {
     _id,
     siteTitle,
     siteDescription,
