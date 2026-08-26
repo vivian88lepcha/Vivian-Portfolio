@@ -40,9 +40,11 @@ export async function Hero() {
     ? experienceResult
     : fallbackExperiences;
 
-  const currentRole = experiences.find((role) => role.current) ?? experiences[0];
+  const currentRole =
+    experiences.find((role) => role.current) ?? experiences[0];
   const tenureYears = currentRole ? yearsSince(currentRole.startDate) : 0;
-  const city = hero.stats?.locationName ?? contact.location?.city ?? "Copenhagen";
+  const city =
+    hero.stats?.locationName ?? contact.location?.city ?? "Copenhagen";
   const handle = `${hero.name.split(" ")[0]?.toLowerCase()}@${city.toLowerCase()}`;
 
   const rows: ReadoutRow[] = [{ label: "role", value: hero.title }];
@@ -128,7 +130,9 @@ export async function Hero() {
           totalYears={
             Number(hero.stats?.yearsExperience?.replace(/\D/g, "")) || 14
           }
-          stack={(currentRole.technologies ?? []).slice(0, 3).map((t) => t.trim())}
+          stack={(currentRole.technologies ?? [])
+            .slice(0, 3)
+            .map((t) => t.trim())}
         />
       ),
     });
@@ -144,7 +148,7 @@ export async function Hero() {
             width={112}
             height={112}
             priority
-            className="animate-fade-in size-14 rounded-full border border-[var(--rule)] object-cover"
+            className="animate-fade-in rounded-full border border-[var(--rule)] object-cover"
           />
 
           <h1 className="type-script animate-fade-up delay-100 mt-4 text-[var(--ink)]">
@@ -155,12 +159,12 @@ export async function Hero() {
             {hero.title}
           </p>
 
-          <p className="type-mono animate-fade-up delay-300 mt-1 text-[0.9375rem] italic text-[var(--graphite)]">
+          <p className="animate-fade-up delay-300 mt-1 font-[family-name:var(--font-mono)] text-[0.9375rem] italic tracking-[0.01em] text-[var(--graphite)]">
             {city} · {contact.location?.timezone ?? "CET"}
           </p>
 
           {hero.description ? (
-            <p className="type-mono animate-fade-up delay-500 mt-7 text-[1.0625rem] leading-[1.75] text-[var(--graphite)]">
+            <p className="animate-fade-up delay-500 mt-7 font-[family-name:var(--font-mono)] text-[14px] leading-[1.75] tracking-[0.01em] text-[var(--graphite)]">
               {renderThesis(hero.description, hero.highlightedText)}
             </p>
           ) : null}
