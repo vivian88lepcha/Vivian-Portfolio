@@ -68,6 +68,28 @@ variant is prefixed onto it. `animate-fade-up` and `animate-fade-in` are
 declared this way for exactly this reason — do not revert them to plain
 classes.
 
+### Tailwind v4: plain custom classes always beat Tailwind utilities of equal specificity
+
+`.type-label`, `.type-script`, `.type-mono`, and the other hand-written
+classes in `globals.css` are declared as **unlayered** rules (plain
+`.classname { }`, not inside any `@layer` block). Per the CSS cascade-layers
+spec, unlayered author styles always win over *any* layered style — and every
+Tailwind utility lives inside `@layer utilities`. This means a plain custom
+class's properties cannot be overridden by a same-property Tailwind utility
+on the same element, no matter which one appears later in the `className`
+string or the compiled CSS.
+
+Concretely: `className="type-mono text-[14px]"` will **not** render at 14px —
+`.type-mono`'s `font-size: .75rem` silently wins every time. This already
+happened once in `Hero.tsx` (the city/timezone line and the description both
+tried to override `.type-mono`'s size this way).
+
+**Fix**: don't combine a plain custom class with a Tailwind utility that sets
+the same CSS property. Either extend the custom class itself, or — for a
+one-off override — skip the custom class and compose the individual
+Tailwind utilities directly, e.g. `font-[family-name:var(--font-mono)]
+text-[14px] tracking-[0.01em]` instead of `type-mono text-[14px]`.
+
 ## Accessibility
 
 - Include `aria-label` on icon-only buttons

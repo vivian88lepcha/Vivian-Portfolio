@@ -60,6 +60,11 @@
   /* --accent-strong is the text-safe coral (4.6:1 on paper). */
   --accent-strong: #c4441f;
 
+  /* Muted sage-green, fills only — the "available" status dot. */
+  --success: #4a9d5f;
+  /* Muted red, fills only — the "unavailable" status dot. */
+  --danger: #c23b32;
+
   /* Aliases consumed by src/components/ui/* */
   --background: var(--paper);
   --foreground: var(--ink);

@@ -26,8 +26,8 @@ function Readout({
   rows,
   available,
   status,
-  timeZone = "Europe/Copenhagen",
-  timeZoneLabel = "CET",
+  timeZone = "Kolkata/India",
+  timeZoneLabel = "GMT",
 }: {
   user: string;
   rows: ReadoutRow[];
@@ -61,10 +61,7 @@ function Readout({
   return (
     <div className="rounded-xl border border-[var(--rule)] bg-[var(--wash)]/60 shadow-[0_1px_2px_rgba(71,68,63,0.04)]">
       <div className="flex items-center gap-2 border-b border-[var(--rule)] px-4 py-2.5">
-        <span
-          aria-hidden="true"
-          className="type-mono text-[var(--graphite)]"
-        >
+        <span aria-hidden="true" className="type-mono text-[var(--graphite)]">
           ~
         </span>
         <span className="type-mono font-medium text-[var(--ink)]">{user}</span>
@@ -97,8 +94,8 @@ function Readout({
                 className="size-[7px] shrink-0 rounded-full"
                 style={{
                   backgroundColor: available
-                    ? "var(--accent)"
-                    : "var(--graphite)",
+                    ? "var(--success)"
+                    : "var(--danger)",
                 }}
               />
               {status}
